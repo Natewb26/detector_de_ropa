@@ -1,0 +1,77 @@
+RedNeuronal_PY_TF — comandos de PowerShell
+Ejecuta estos bloques desde la raíz del proyecto en VS Code.
+
+PREPARACIÓN INICIAL
+
+Si falta .venv, créalo una sola vez con Python 3.12 instalado:
+py -3.12 -m venv .venv
+
+Activa .venv al abrir una terminal nueva:
+.\.venv\Scripts\Activate.ps1
+
+Instala las dependencias la primera vez o al cambiar requirements.txt:
+python -m pip install -r .\requirements.txt
+
+Verifica el intérprete, las importaciones, las versiones y el backend de Keras:
+python .\verificar_entorno.py
+python -m pip check
+
+FASHION MNIST
+
+Muestra las primeras 20 imágenes. La primera carga descarga el dataset si falta:
+python .\operacion_01\01_explorar_dataset.py
+
+Entrena una vez para generar el modelo y ver las gráficas de exactitud y pérdida.
+Repite este comando si quieres actualizar el modelo y sus resultados:
+python .\operacion_01\02_red_neuronal.py
+
+Si quieres reservar validación independiente, usa este comando de entrenamiento:
+python .\operacion_01\02_red_neuronal.py --validacion-independiente
+
+Consulta las gráficas guardadas cuantas veces quieras sin volver a entrenar:
+python .\operacion_01\02_red_neuronal.py --ver-graficas
+
+REGRESIÓN LINEAL
+
+Ejecuta la regresión, consulta las métricas y muestra la gráfica:
+python .\operacion_02\01_regresion_lineal.py
+
+PREDICCIÓN
+
+Guarda una foto en imagenes\prenda.jpg o cambia el argumento por su ruta.
+Estos comandos pueden ejecutarse repetidamente. Entrena primero para predecir.
+
+Muestra la transformación de la foto a una entrada de 28 × 28:
+python .\operacion_03\01_preprocesamiento.py ".\imagenes\prenda.jpg"
+
+Clasifica el archivo local con el modelo guardado:
+python .\operacion_03\02_prediccion_imagen.py ".\imagenes\prenda.jpg"
+
+Abre la cámara. Pulsa Espacio para clasificar el recuadro y Esc o Q para salir:
+python .\operacion_03\03_prediccion_camara.py
+
+ARCHIVOS GENERADOS
+
+Modelo: .\modelos\fashion_mnist.keras
+Historial: .\resultados\fashion_mnist_historial.json
+Gráficas: .\resultados\fashion_mnist_entrenamiento.png y .\resultados\regresion_lineal.png
+
+Abre las gráficas guardadas con el visor de Windows:
+Invoke-Item .\resultados\fashion_mnist_entrenamiento.png
+Invoke-Item .\resultados\regresion_lineal.png
+
+PROBLEMAS FRECUENTES
+
+Si PowerShell bloquea Activate.ps1, usa directamente el intérprete del proyecto:
+.\.venv\Scripts\python.exe -m pip install -r .\requirements.txt
+.\.venv\Scripts\python.exe .\verificar_entorno.py
+
+Puedes sustituir python por .\.venv\Scripts\python.exe en cualquier comando anterior.
+Si VS Code usa otro intérprete, ejecuta Python: Select Interpreter y elige el de .venv.
+Si falta el modelo o la gráfica de Fashion MNIST, ejecuta el entrenamiento.
+Si Keras no tiene el dataset en caché, necesita conexión en la primera ejecución.
+Si falta la foto, comprueba la ruta y usa comillas si tiene espacios.
+Si la cámara no abre, comprueba los permisos para aplicaciones de escritorio en
+Configuración de Windows y cierra otras aplicaciones que estén usando la cámara.
+Si el recorte se ve mal, usa un fondo liso con contraste y deja margen alrededor de la prenda.
+Para probar los comandos de Matplotlib desde una terminal sin interfaz, agrega --sin-ventana.

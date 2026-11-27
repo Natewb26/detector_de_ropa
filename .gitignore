@@ -1,0 +1,76 @@
+
+# ==========================================
+# 1. ENTORNOS VIRTUALES
+# ==========================================
+.venv/
+venv/
+env/
+
+# ==========================================
+# 2. ARCHIVOS GENERADOS POR PYTHON
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ==========================================
+# 3. CACHE Y PRUEBAS
+# ==========================================
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.cache/
+.coverage
+htmlcov/
+
+# ==========================================
+# 4. CONFIGURACION LOCAL DE VS CODE
+# ==========================================
+.vscode/
+
+# ==========================================
+# 5. CREDENCIALES Y VARIABLES DE ENTORNO
+# ==========================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ==========================================
+# 6. ARCHIVOS TEMPORALES Y DEL SISTEMA
+# ==========================================
+*.tmp
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ==========================================
+# 7. MODELOS ENTRENADOS
+# ==========================================
+/modelos/*
+!/modelos/.gitkeep
+!/modelos/fashion_mnist.keras
+
+# ==========================================
+# 8. RESULTADOS Y GRAFICAS
+# ==========================================
+/resultados/*
+!/resultados/.gitkeep
+!/resultados/*.png
+!/resultados/*.json
+
+# ==========================================
+# 9. IMAGENES DE PRUEBA
+# ==========================================
+/imagenes/*
+!/imagenes/.gitkeep
+
+# ==========================================
+# 10. DATASETS LOCALES
+# ==========================================
+/datasets/
+/data/
+/.keras/
