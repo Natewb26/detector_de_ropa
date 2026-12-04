@@ -1,101 +1,77 @@
-# RedNeuronal_PY_TF
+# Detector de ropa
 
-Proyecto académico para entrenar y evaluar una red neuronal, ajustar una regresión lineal y reutilizar un modelo guardado para clasificar imágenes de prendas. Usa Python 3.12.2, TensorFlow y Keras para la red neuronal, NumPy para los datos, scikit-learn para la regresión, Matplotlib para las gráficas y OpenCV para procesar imágenes y manejar la cámara.
-
-## Estructura
-
-```text
-RedNeuronal_PY_TF/
-├── .venv/
-├── .vscode/settings.json
-├── operacion_01/
-│   ├── 01_explorar_dataset.py
-│   └── 02_red_neuronal.py
-├── operacion_02/
-│   └── 01_regresion_lineal.py
-├── operacion_03/
-│   ├── 01_preprocesamiento.py
-│   ├── 02_prediccion_imagen.py
-│   ├── 03_prediccion_camara.py
-│   ├── clasificacion.py
-│   └── preprocesamiento.py
-├── imagenes/
-├── modelos/
-├── resultados/
-├── verificar_entorno.py
-├── requirements.txt
-├── COMANDOS.txt
-├── README.md
-└── .gitignore
-```
+Proyecto académico de clasificación de prendas. La operación 04 usa MobileNetV2 y clasifica una foto en una de 16 categorías. Las operaciones 01 a 03 incluyen los ejercicios de Fashion MNIST, regresión lineal y predicción con cámara.
 
 ## Instalación en Windows
 
-Abre la carpeta raíz en VS Code. Si ya tienes `.venv`, usa ese entorno. Si falta, créalo con `py -3.12 -m venv .venv`. La configuración del proyecto apunta al intérprete de `.venv`. Si VS Code ya guardó otra selección, usa **Python: Select Interpreter** en la paleta de comandos y elige `.venv\Scripts\python.exe`. Confirma la ruta en el resultado de `verificar_entorno.py`.
+Instala Git y Python 3.12 de 64 bits. El entorno original usa Python 3.12.2. Ejecuta los comandos desde PowerShell.
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r .\requirements.txt
-python .\verificar_entorno.py
+git clone --branch mejora-modelo https://github.com/Natewb26/detector_de_ropa.git
+cd detector_de_ropa
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe verificar_entorno.py
+.\.venv\Scripts\python.exe -m pip check
 ```
 
-[COMANDOS.txt](COMANDOS.txt) reúne las instrucciones de PowerShell y soluciones a problemas frecuentes.
+En VS Code, usa **Python: Select Interpreter** y elige `.venv\Scripts\python.exe`. Los comandos llaman directamente a ese intérprete, así que funcionan aunque PowerShell bloquee la activación del entorno virtual.
 
-## Operación 01 · Fashion MNIST
+En Linux, crea el entorno con `python3.12 -m venv .venv` y usa `./.venv/bin/python` en los comandos. Los ejemplos y la comprobación se hicieron en Windows.
+
+## Clasificar una foto con el modelo V2
+
+Guarda una foto de una prenda en `imagenes/prenda.jpg` o pasa la ruta de tu propia imagen. Procura usar un fondo liso y mostrar una sola prenda.
 
 ```powershell
-python .\operacion_01\01_explorar_dataset.py
-python .\operacion_01\02_red_neuronal.py
-python .\operacion_01\02_red_neuronal.py --ver-graficas
+.\.venv\Scripts\python.exe operacion_04/06_prediccion_imagen.py "imagenes/prenda.jpg"
 ```
 
-Keras descarga Fashion MNIST automáticamente la primera vez. El explorador informa del tamaño de los conjuntos y muestra las primeras 20 imágenes de entrenamiento. La red recibe imágenes de 28 × 28 en escala de grises, con píxeles normalizados de 0 a 1. `Flatten` convierte cada imagen en 784 valores, una capa densa de 128 neuronas aplica ReLU y la capa densa final aplica Softmax a las 10 categorías. El entrenamiento dura 10 épocas con Adam, pérdida `sparse_categorical_crossentropy` y métrica `accuracy`.
+La predicción usa estos tres archivos del repositorio y se puede ejecutar directamente tras instalar las dependencias.
 
-El ejercicio original usa el conjunto de prueba para observar la validación tras cada época y para evaluar al final. Si se consultan las curvas para decidir cambios del modelo, esa evaluación puede resultar optimista. Con `--validacion-independiente` el programa reserva el 10 % del entrenamiento de forma estratificada para validación y utiliza el conjunto de prueba solo en la evaluación final. Ambos modos escriben en las mismas rutas.
+- `modelos/fashion_mobilenet.keras`
+- `resultados/modelo_v2/configuracion_v2.json`
+- `resultados/modelo_v2/categorias_v2.json`
 
-La exactitud (`accuracy`) es la proporción de etiquetas acertadas. La pérdida mide la discrepancia entre las puntuaciones del modelo y las etiquetas, y penaliza especialmente los errores con puntuaciones altas. Una brecha creciente entre las curvas de entrenamiento y validación puede indicar sobreajuste.
+El script muestra las tres categorías con mayor puntuación y guarda la visualización en `resultados/modelo_v2/predicciones_imagenes/`. Cierra la ventana del gráfico para terminar. El [resultado de la evaluación guardada](resultados/modelo_v2/evaluacion_test_v2.json) registra un 86,10 % de aciertos en 2280 imágenes del conjunto de prueba.
 
-| Archivo generado | Contenido |
+## Preparar el dataset, entrenar y evaluar el modelo V2
+
+Descarga [Fashion Product Images (Small) de Param Aggarwal](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small). Extrae el archivo y coloca `styles.csv` y la carpeta `images` bajo `datasets/fashion_product/`. Si el ZIP contiene una carpeta `myntradataset`, toma los archivos de dentro.
+
+```text
+datasets/
+  fashion_product/
+    styles.csv
+    images/
+      1163.jpg
+      ...
+```
+
+Ejecuta los comandos en orden. Cierra cada ventana de Matplotlib antes de pasar al siguiente paso.
+
+```powershell
+.\.venv\Scripts\python.exe operacion_04/01_analizar_dataset.py
+.\.venv\Scripts\python.exe operacion_04/02_seleccionar_categorias.py
+.\.venv\Scripts\python.exe operacion_04/03_preparar_dataset.py
+.\.venv\Scripts\python.exe operacion_04/04_entrenar_modelo_v2.py
+.\.venv\Scripts\python.exe operacion_04/05_evaluar_modelo_v2.py
+```
+
+El paso 03 genera `datasets/dataset_procesado/` con `train`, `validation` y `test`. Si quieres regenerarlo y ya existe, renómbralo primero para conservar una copia. Si ya tienes ese dataset procesado, cópialo en esa ruta y empieza en el paso 04 para entrenar o en el 05 para evaluar el modelo incluido. La primera ejecución del entrenamiento puede necesitar Internet para descargar los pesos de ImageNet.
+
+Puedes añadir `--prueba` al paso 04 para un entrenamiento corto que genera `modelos/fashion_mobilenet_prueba.keras` y escribe sus resultados en `resultados/modelo_v2/prueba_entrenamiento/`. El entrenamiento completo actualiza el modelo y los JSON usados para predecir. Guarda una copia de los tres si quieres conservar la versión anterior en esa computadora.
+
+## Ejercicios anteriores
+
+| Operación | Qué hace |
 | --- | --- |
-| `modelos/fashion_mnist.keras` | Modelo entrenado |
-| `resultados/fashion_mnist_historial.json` | Métricas por época, modo de validación y evaluación final |
-| `resultados/fashion_mnist_entrenamiento.png` | Curvas de exactitud y pérdida a 220 dpi |
+| `operacion_01` | Explora Fashion MNIST y entrena el modelo de 10 clases. Keras descarga los datos en la primera ejecución. |
+| `operacion_02` | Ajusta una regresión lineal de temperatura y ventas. |
+| `operacion_03` | Clasifica fotos o capturas de cámara usando el modelo Fashion MNIST incluido. |
 
-El entrenamiento muestra las gráficas mediante Matplotlib. Puedes volver a abrir el PNG con `--ver-graficas`. Añade `--sin-ventana` al comando de entrenamiento si solo necesitas los archivos.
+Consulta [COMANDOS.txt](COMANDOS.txt) para los comandos de estos ejercicios. En la cámara, pulsa **Espacio** para clasificar y **Esc** o **Q** para salir.
 
-## Operación 02 · Regresión lineal
+## Usar el proyecto en otra computadora
 
-```powershell
-python .\operacion_02\01_regresion_lineal.py
-```
-
-Usa los diez pares originales de temperatura y ventas, ajusta `LinearRegression` con el 80 % de los datos y calcula R² sobre el 20 % restante. Muestra la dispersión y la recta y guarda la gráfica en `resultados/regresion_lineal.png`. La pendiente estima el cambio de ventas por cada grado adicional. El intercepto representa el valor de la recta a 0 °C, fuera del rango observado. R² compara el error del modelo con el de predecir la media del conjunto evaluado. Puede ser negativo y, en este ejercicio, se calcula con solo dos observaciones de prueba.
-
-## Operación 03 · Predicción
-
-Guarda una foto de una sola prenda en `imagenes/prenda.jpg` o indica su ruta como argumento. Deja un margen de fondo liso alrededor de la prenda y procura que haya contraste.
-
-```powershell
-python .\operacion_03\01_preprocesamiento.py ".\imagenes\prenda.jpg"
-python .\operacion_03\02_prediccion_imagen.py ".\imagenes\prenda.jpg"
-python .\operacion_03\03_prediccion_camara.py
-```
-
-El primer comando muestra la foto y su versión preprocesada. El módulo convierte la imagen a gris, estima el fondo usando los bordes y, si encuentra una región suficientemente grande, aísla y recorta el componente principal. Conserva la proporción y centra la prenda clara sobre un fondo oscuro de 28 × 28. Luego normaliza y agrega la dimensión de lote para obtener `(1, 28, 28)`. El segundo comando carga el modelo entrenado y muestra las tres categorías con mayor puntuación, con sus nombres en inglés y español.
-
-| Etiqueta | Fashion MNIST | Español |
-| --- | --- | --- |
-| 0 | T-shirt/top | Camiseta o top |
-| 1 | Trouser | Pantalón |
-| 2 | Pullover | Suéter |
-| 3 | Dress | Vestido |
-| 4 | Coat | Abrigo |
-| 5 | Sandal | Sandalia |
-| 6 | Shirt | Camisa |
-| 7 | Sneaker | Zapatilla deportiva |
-| 8 | Bag | Bolso |
-| 9 | Ankle boot | Botín |
-
-Para la cámara, coloca la prenda dentro del recuadro y pulsa **Espacio** para clasificar esa región. Aparecerán la categoría, su puntuación y una vista ampliada de la entrada de 28 × 28. El aviso de puntuación baja aparece por debajo de 60 %. Pulsa **Esc** o **Q** para salir y liberar la cámara. La vista en directo se muestra en memoria. La clasificación solo se ejecuta cuando pulsas Espacio y las capturas no se guardan.
-
-Fashion MNIST contiene imágenes pequeñas en escala de grises con fondos simples. Sombras, fondos con textura, varias prendas y encuadres cerrados pueden dificultar el recorte y la clasificación. La demostración con la cámara es experimental y puede requerir entrenamiento con un conjunto de datos más representativo. Una puntuación Softmax expresa la preferencia del modelo entre sus diez categorías y puede ser alta incluso en una predicción equivocada.
+Clona el repositorio y crea un entorno virtual nuevo con los pasos de instalación. Si ya lo clonaste en la rama `mejora-modelo`, actualízalo con `git pull --ff-only origin mejora-modelo`. El dataset original y procesado, las fotos locales, el entorno virtual y el modelo de prueba quedan fuera de Git. Para conservar tus fotos o una copia exacta del dataset procesado, transfiere esas carpetas aparte.

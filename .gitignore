@@ -53,6 +53,7 @@ Desktop.ini
 /modelos/*
 !/modelos/.gitkeep
 !/modelos/fashion_mnist.keras
+!/modelos/fashion_mobilenet.keras
 
 # ==========================================
 # 8. RESULTADOS Y GRAFICAS
@@ -61,6 +62,11 @@ Desktop.ini
 !/resultados/.gitkeep
 !/resultados/*.png
 !/resultados/*.json
+!/resultados/modelo_v2/
+/resultados/modelo_v2/*
+!/resultados/modelo_v2/configuracion_v2.json
+!/resultados/modelo_v2/categorias_v2.json
+!/resultados/modelo_v2/evaluacion_test_v2.json
 
 # ==========================================
 # 9. IMAGENES DE PRUEBA

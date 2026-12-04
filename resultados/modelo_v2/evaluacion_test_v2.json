@@ -1,0 +1,23 @@
+{
+    "accuracy_test": 0.8609648942947388,
+    "loss_test": 0.3729808032512665,
+    "total_imagenes_test": 2280,
+    "categorias": [
+        "abrigo",
+        "bolso",
+        "camisa",
+        "camiseta",
+        "falda",
+        "mochila",
+        "pantalon",
+        "sandalia",
+        "short",
+        "sudadera",
+        "sueter",
+        "top",
+        "vestido",
+        "zapatilla",
+        "zapato_casual",
+        "zapato_formal"
+    ]
+}

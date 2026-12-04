@@ -1,0 +1,35 @@
+{
+    "arquitectura": "MobileNetV2",
+    "input_size": [
+        160,
+        160,
+        3
+    ],
+    "categorias": [
+        "abrigo",
+        "bolso",
+        "camisa",
+        "camiseta",
+        "falda",
+        "mochila",
+        "pantalon",
+        "sandalia",
+        "short",
+        "sudadera",
+        "sueter",
+        "top",
+        "vestido",
+        "zapatilla",
+        "zapato_casual",
+        "zapato_formal"
+    ],
+    "num_clases": 16,
+    "batch_size": 32,
+    "pesos_iniciales": "imagenet",
+    "normalizacion": "incluida_en_el_modelo",
+    "rango_entrada": [
+        0,
+        255
+    ],
+    "modo_prueba": false
+}

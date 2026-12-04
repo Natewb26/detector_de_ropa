@@ -11,6 +11,8 @@ BIBLIOTECAS = {
     "matplotlib": "matplotlib",
     "scikit-learn": "sklearn",
     "opencv-python": "cv2",
+    "pandas": "pandas",
+    "pillow": "PIL",
 }
 ENTORNO_ESPERADO = Path(__file__).resolve().parent / ".venv"
 

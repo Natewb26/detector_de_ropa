@@ -75,3 +75,6 @@ Si la cámara no abre, comprueba los permisos para aplicaciones de escritorio en
 Configuración de Windows y cierra otras aplicaciones que estén usando la cámara.
 Si el recorte se ve mal, usa un fondo liso con contraste y deja margen alrededor de la prenda.
 Para probar los comandos de Matplotlib desde una terminal sin interfaz, agrega --sin-ventana.
+
+MOBILENETV2
+Consulta README.md para la predicción con el modelo V2 y los pasos del dataset, entrenamiento y evaluación.
